@@ -1,0 +1,5 @@
+start = left
+left = full [|] ?top
+top = full [-] ?right
+right = ?bottom [|] full
+bottom = ?left [-] full

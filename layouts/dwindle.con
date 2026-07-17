@@ -1,0 +1,3 @@
+start = full [|] horiz
+horiz = full [-] vert
+vert = full [|] horiz

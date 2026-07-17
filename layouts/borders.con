@@ -1,0 +1,3 @@
+start = border_win [|, param] stack
+stack = border_win (-) ?stack
+border_win = none [-, 0.05] (?(none [|, 0.05] (?full [|, 0.95] none)) [-, 0.95] none)

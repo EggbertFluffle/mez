@@ -1,0 +1,4 @@
+start = col
+col = row (|) col
+row = cell (-) row
+cell = full

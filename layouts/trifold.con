@@ -1,0 +1,3 @@
+start = tri (-) rep
+tri = full (|) (full (|) full)
+rep = tri (-) rep

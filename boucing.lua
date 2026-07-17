@@ -1,0 +1,25 @@
+-- mez.input.add_keymap(mod.."|shift", "D", {
+-- 	press = function ()
+-- 		local vel = { x = 5, y = 3 }
+-- 		local res = mez.output.get_resolution(0)
+-- 		local view_id = mez.view.get_focused_id()
+--
+-- 		mez.async.run(function ()
+-- 			local pos = mez.view.get_position(view_id)
+-- 			local size = mez.view.get_size(view_id)
+--
+-- 			if pos.x < 0 or pos.x + size.width > res.width then
+-- 				vel.x = vel.x * -1
+-- 			end
+--
+-- 			if pos.y < 0 or pos.y + size.height > res.height then
+-- 				vel.y = vel.y * -1
+-- 			end
+--
+-- 			pos.x = pos.x + vel.x
+-- 			pos.y = pos.y + vel.y
+--
+-- 			mez.view.set_position(view_id, pos.x, pos.y)
+-- 		end, { timeout = 10, once = false })
+-- 	end
+-- })

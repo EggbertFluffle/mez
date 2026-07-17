@@ -1,0 +1,3 @@
+start = main [|] stack
+main = main [|] none
+stack = stack (-) none

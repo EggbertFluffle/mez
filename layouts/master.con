@@ -1,0 +1,2 @@
+start = full [|, param] stack
+stack = full (-) stack
