@@ -1,25 +1,33 @@
--- mez.input.add_keymap(mod.."|shift", "D", {
--- 	press = function ()
--- 		local vel = { x = 5, y = 3 }
--- 		local res = mez.output.get_resolution(0)
--- 		local view_id = mez.view.get_focused_id()
+-- mez.input.add_keymap("alt|shift", "D", {
+--   press = function ()
+--     local vel = { x = 5, y = 3 }
+--     local res = mez.output.get_state(0).resolution
+--     local view_id = mez.seat.get_focused_view(0)
+--     local function setborder()
+--       local color = string.format("#%06X", math.random(0, 0xFFFFFF))
+--       mez.view.set_border(view_id, {
+--         color = color
+--       })
+--     end
 --
--- 		mez.async.run(function ()
--- 			local pos = mez.view.get_position(view_id)
--- 			local size = mez.view.get_size(view_id)
+--     mez.async.run(function ()
+--       local geom = mez.view.get_geometry(view_id)
 --
--- 			if pos.x < 0 or pos.x + size.width > res.width then
--- 				vel.x = vel.x * -1
--- 			end
+--       if geom.x < 0 or geom.x + geom.width > res.width then
+--         vel.x = vel.x * -1
+--         setborder()
+--       end
 --
--- 			if pos.y < 0 or pos.y + size.height > res.height then
--- 				vel.y = vel.y * -1
--- 			end
+--       if geom.y < 0 or geom.y + geom.height > res.height then
+--         vel.y = vel.y * -1
+--         setborder()
+--       end
 --
--- 			pos.x = pos.x + vel.x
--- 			pos.y = pos.y + vel.y
+--       geom.x = geom.x + vel.x
+--       geom.y = geom.y + vel.y
 --
--- 			mez.view.set_position(view_id, pos.x, pos.y)
--- 		end, { timeout = 10, once = false })
--- 	end
+--       mez.view.set_geometry(view_id, { x = geom.x, y = geom.y })
+--       mez.view.apply()
+--     end, { timeout = 20, once = false })
+--   end
 -- })

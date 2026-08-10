@@ -2,9 +2,6 @@
 
 local mod = "alt"
 
--- mez.opt.new_view_output = 0
-mez.opt.new_view_hidden = false
-
 mez.input.add_keymap(mod, "XF86PowerOff", {
 	press = function ()
 		mez.api.spawn({ "sudo", "zzz" })
@@ -17,34 +14,9 @@ mez.input.add_keymap(mod.."|shift", "XF86PowerOff", {
 	end
 })
 
-local border_width = 4
-
 mez.input.add_keymap(mod .. "|shift", "Q", {
 	press = function ()
 		mez.api.exit();
-	end
-})
-
-mez.hook.add("ViewSetFocusPost", {
-	callback = function (view_id, focus)
-    if focus then
-      mez.view.set_border(view_id, { color = "#FFDD33", width = border_width })
-    else
-      mez.view.set_border(view_id, { color = "#52493E", width = border_width })
-    end
-	end
-})
-
-mez.hook.add("ViewMapPre", {
-  callback = function(view_id)
-    mez.view.set_border(view_id, { color = "#52493E", width = border_width })
-  end
-})
-
-mez.hook.add("ViewPointerMotion", {
-	callback = function (view_id, _, _)
-		mez.view.set_focused(0, view_id)
-		mez.view.apply();
 	end
 })
 
@@ -85,6 +57,68 @@ for i = 1, #spawn_binds do
 	})
 end
 
--- mez.async.run(function ()
--- 	mez.api.spawn({"swaybg", "--image", "/home/eggbert/Images/wallpapers/landscapes/flowers.png"})
--- end, { timeout = 500, once = true})
+local layout_manager = require("layout_manager")
+layout_manager.add_layout({
+	name = "magnifier",
+	tile = function (view_ids, output_id, context, gap)
+		if #view_ids == 0 then return end
+
+		local output_state = mez.output.get_state(output_id)
+		if output_state == nil then
+			return
+		end
+
+		local area = output_state.available_area
+		local tx = area.x + gap.screen
+		local ty = area.y + gap.screen
+		local tw = area.width - gap.screen * 2
+		local th = area.height - gap.screen * 2
+
+		local master = mez.seat.get_focused_view(0)
+		local master_idx = nil
+		for idx, view_id in ipairs(view_ids) do
+			if view_id == master then
+				master_idx = idx
+				break
+			end
+		end
+		if not master_idx then
+			master = view_ids[1]
+			master_idx = 1
+		end
+
+		mez.view.set_geometry(master, {
+			x = tx + 100,
+			y = ty + 100,
+			width = tw - 200,
+			height = th - 200
+		})
+		mez.view.raise_to_top(master)
+
+		local n = #view_ids
+		local stack_count = n - 1
+		if stack_count == 0 then return end
+		local stack_x = tx
+		local stack_width = tw
+		local stack_height = (th - (stack_count - 1) * gap.tile) / stack_count
+
+		for i = 1, stack_count do
+			local idx = ((master_idx - 1 + i) % n) + 1
+			local view_id = view_ids[idx]
+			mez.view.set_geometry(view_id, {
+				x = stack_x,
+				y = ty + (stack_height + gap.tile) * (i - 1),
+				width = stack_width,
+				height = stack_height
+			})
+		end
+	end
+})
+
+mez.input.add_keymap(mod, "m", {
+	press = function ()
+		layout_manager.get_tag(0).layout = "magnifier"
+		layout_manager.tile_tag(0)
+		mez.view.apply()
+	end
+})
